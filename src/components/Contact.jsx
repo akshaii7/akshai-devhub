@@ -23,11 +23,16 @@ const INITIAL_FORM = {
 };
 
 const SERVICE_OPTIONS = [
-  "Python Full Stack Development",
-  "Generative AI & RAG Solutions",
-  "Django & REST API Backend",
-  "React.js Frontend Engineering",
-  "Full-Time / Internship Role",
+  "Business Website Development",
+  "Personal Portfolio Website",
+  "E-commerce Website Development",
+  "Landing Page Development",
+  "Custom Web Application Development",
+  "Admin Dashboard & Management System",
+  "Booking & Reservation Website",
+  "Full Stack Website Development",
+  "AI Chatbot & Integration",
+  "API Development & Integration",
   "Other"
 ];
 
