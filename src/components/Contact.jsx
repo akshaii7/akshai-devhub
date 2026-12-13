@@ -12,69 +12,24 @@ import {
   Phone
 } from "lucide-react";
 import { AGENCY } from "../data/studioData";
-import MagneticButton from "./MagneticButton";
 
 const INITIAL_FORM = {
   name: "",
   email: "",
-  phone: "",
-  service: "Full Stack Web Development",
-  budget: "Full-Time Role / Internship",
+  company: "",
+  service: "",
   message: "",
   _gotcha: ""
 };
 
 const SERVICE_OPTIONS = [
-  "Full Stack Web Development",
-  "Python / Django Backend",
-  "React.js Frontend",
-  "REST API Integration",
-  "Freelance Project",
+  "Python Full Stack Development",
+  "Generative AI & RAG Solutions",
+  "Django & REST API Backend",
+  "React.js Frontend Engineering",
+  "Full-Time / Internship Role",
   "Other"
 ];
-
-const INQUIRY_OPTIONS = [
-  "Full-Time Role / Internship",
-  "Freelance / Contract",
-  "Project Collaboration",
-  "General Inquiry"
-];
-
-function FloatingInput({
-  id,
-  name,
-  type = "text",
-  label,
-  value,
-  onChange,
-  required = false,
-  error
-}) {
-  return (
-    <div className="relative">
-      <input
-        id={id}
-        name={name}
-        type={type}
-        value={value}
-        onChange={onChange}
-        placeholder=" "
-        aria-invalid={Boolean(error)}
-        className={`peer w-full cursor-text rounded-xl border bg-white/[0.04] px-4 pb-2.5 pt-6 text-sm text-white outline-none transition-colors duration-200 focus:border-indigo-400 focus:bg-white/[0.06] focus:shadow-[0_0_0_3px_rgba(99,102,241,0.18)] ${
-          error ? "border-rose-400/70" : "border-white/15"
-        }`}
-      />
-      <label
-        htmlFor={id}
-        className="pointer-events-none absolute left-4 top-2 text-[11px] font-medium tracking-wide text-white/50 transition-all duration-200 peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:text-white/45 peer-focus:top-2 peer-focus:text-[11px] peer-focus:text-indigo-300"
-      >
-        {label}
-        {required ? " *" : ""}
-      </label>
-      {error && <p className="mt-1.5 text-xs text-rose-400">{error}</p>}
-    </div>
-  );
-}
 
 export default function Contact() {
   const [form, setForm] = useState(INITIAL_FORM);
@@ -92,14 +47,15 @@ export default function Contact() {
 
   const validate = () => {
     const next = {};
-    if (!form.name.trim()) next.name = "Please enter your full name.";
+    if (!form.name.trim()) next.name = "Please enter your name.";
     if (!form.email.trim()) {
       next.email = "Please enter your email address.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       next.email = "Please enter a valid email address.";
     }
+    if (!form.service) next.service = "Please select a primary service.";
     if (!form.message.trim() || form.message.trim().length < 10) {
-      next.message = "Please share a brief message (at least 10 characters).";
+      next.message = "Please share a brief overview (at least 10 characters).";
     }
     return next;
   };
@@ -137,9 +93,8 @@ export default function Contact() {
           body: JSON.stringify({
             name: form.name.trim(),
             email: form.email.trim(),
-            phone: form.phone.trim(),
+            company: form.company.trim(),
             service: form.service,
-            inquiryType: form.budget,
             message: form.message.trim()
           })
         });
@@ -160,9 +115,8 @@ export default function Contact() {
             template_params: {
               from_name: form.name.trim(),
               from_email: form.email.trim(),
-              phone: form.phone.trim(),
+              company: form.company.trim(),
               service: form.service,
-              inquiry_type: form.budget,
               message: form.message.trim()
             }
           })
@@ -180,9 +134,8 @@ export default function Contact() {
             _captcha: "false",
             name: form.name.trim(),
             email: form.email.trim(),
-            phone: form.phone.trim() || "Not provided",
+            company: form.company.trim() || "Not provided",
             service: form.service,
-            inquiryType: form.budget,
             message: form.message.trim()
           })
         });
@@ -206,7 +159,10 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative z-10 scroll-mt-20 border-t border-white/10 px-5 py-32 sm:px-10">
+    <section
+      id="contact"
+      className="relative z-10 scroll-mt-20 border-t border-white/10 px-5 py-32 sm:px-10"
+    >
       <div className="mx-auto max-w-[1400px]">
         <div className="mb-14 max-w-2xl">
           <span className="micro-label text-indigo-300/85">Get In Touch</span>
@@ -306,11 +262,11 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* RIGHT: Glassmorphism Contact Form */}
-          <div className="glass-card rounded-3xl p-7 sm:p-10 lg:col-span-7">
+          {/* RIGHT: Clean Minimalist Form matching reference */}
+          <div className="rounded-3xl border border-white/15 bg-black/90 p-7 sm:p-10 lg:col-span-7">
             {status === "success" ? (
-              <div className="flex min-h-[400px] flex-col items-center justify-center text-center">
-                <CheckCircle2 className="h-12 w-12 text-indigo-400" />
+              <div className="flex min-h-[360px] flex-col items-center justify-center text-center">
+                <CheckCircle2 className="h-12 w-12 text-[#7C5CFF]" />
                 <h3 className="mt-5 text-2xl font-semibold text-white">
                   Thanks! I&apos;ll be in touch soon.
                 </h3>
@@ -326,7 +282,8 @@ export default function Contact() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <form onSubmit={handleSubmit} noValidate className="space-y-8">
+                {/* Honeypot anti-spam */}
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="_gotcha">Leave this field empty</label>
                   <input
@@ -340,110 +297,129 @@ export default function Contact() {
                   />
                 </div>
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <FloatingInput
-                    id="name"
-                    name="name"
-                    label="Full Name"
-                    required
-                    value={form.name}
-                    onChange={handleChange}
-                    error={errors.name}
-                  />
-                  <FloatingInput
-                    id="email"
-                    name="email"
-                    type="email"
-                    label="Email Address"
-                    required
-                    value={form.email}
-                    onChange={handleChange}
-                    error={errors.email}
-                  />
+                {/* Row 1: NAME * | EMAIL ADDRESS * */}
+                <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="name"
+                      className="block text-[11px] font-bold uppercase tracking-[0.14em] text-white/90"
+                    >
+                      NAME *
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      value={form.name}
+                      onChange={handleChange}
+                      placeholder="Your name"
+                      aria-invalid={Boolean(errors.name)}
+                      className="mt-3 w-full cursor-text border-b border-white/10 bg-transparent pb-2.5 text-sm text-white placeholder-white/45 outline-none transition-colors focus:border-[#7C5CFF]"
+                    />
+                    {errors.name && (
+                      <p className="mt-1.5 text-xs text-rose-400">{errors.name}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="email"
+                      className="block text-[11px] font-bold uppercase tracking-[0.14em] text-white/90"
+                    >
+                      EMAIL ADDRESS *
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder="you@example.com"
+                      aria-invalid={Boolean(errors.email)}
+                      className="mt-3 w-full cursor-text border-b border-white/10 bg-transparent pb-2.5 text-sm text-white placeholder-white/45 outline-none transition-colors focus:border-[#7C5CFF]"
+                    />
+                    {errors.email && (
+                      <p className="mt-1.5 text-xs text-rose-400">{errors.email}</p>
+                    )}
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-                  <FloatingInput
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    label="Phone (Optional)"
-                    value={form.phone}
-                    onChange={handleChange}
-                  />
+                {/* Row 2: COMPANY / WEBSITE | PRIMARY SERVICE * */}
+                <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="company"
+                      className="block text-[11px] font-bold uppercase tracking-[0.14em] text-white/90"
+                    >
+                      COMPANY / WEBSITE
+                    </label>
+                    <input
+                      id="company"
+                      name="company"
+                      type="text"
+                      value={form.company}
+                      onChange={handleChange}
+                      placeholder="yourcompany.com"
+                      className="mt-3 w-full cursor-text border-b border-white/10 bg-transparent pb-2.5 text-sm text-white placeholder-white/45 outline-none transition-colors focus:border-[#7C5CFF]"
+                    />
+                  </div>
 
-                  <div className="relative">
+                  <div>
                     <label
                       htmlFor="service"
-                      className="pointer-events-none absolute left-4 top-2 z-10 text-[11px] font-medium tracking-wide text-white/50"
+                      className="block text-[11px] font-bold uppercase tracking-[0.14em] text-white/90"
                     >
-                      Area of Interest
+                      PRIMARY SERVICE *
                     </label>
-                    <select
-                      id="service"
-                      name="service"
-                      value={form.service}
-                      onChange={handleChange}
-                      className="h-[54px] w-full appearance-none cursor-pointer rounded-xl border border-white/15 bg-zinc-950 px-4 pb-2 pt-6 pr-10 text-sm text-white outline-none transition-colors focus:border-indigo-400 focus:shadow-[0_0_0_3px_rgba(99,102,241,0.18)]"
-                    >
-                      {SERVICE_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt} className="bg-zinc-950 text-white">
-                          {opt}
+                    <div className="relative mt-3 border-b border-white/10 focus-within:border-[#7C5CFF]">
+                      <select
+                        id="service"
+                        name="service"
+                        value={form.service}
+                        onChange={handleChange}
+                        aria-invalid={Boolean(errors.service)}
+                        className={`w-full appearance-none cursor-pointer bg-transparent pb-2.5 pr-7 text-sm outline-none ${
+                          form.service ? "text-white" : "text-white/55"
+                        }`}
+                      >
+                        <option value="" disabled className="bg-zinc-950 text-white/60">
+                          Select a service
                         </option>
-                      ))}
-                    </select>
-                    <ChevronDown
-                      className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/50"
-                      aria-hidden="true"
-                    />
-                  </div>
-
-                  <div className="relative">
-                    <label
-                      htmlFor="budget"
-                      className="pointer-events-none absolute left-4 top-2 z-10 text-[11px] font-medium tracking-wide text-white/50"
-                    >
-                      Inquiry Type
-                    </label>
-                    <select
-                      id="budget"
-                      name="budget"
-                      value={form.budget}
-                      onChange={handleChange}
-                      className="h-[54px] w-full appearance-none cursor-pointer rounded-xl border border-white/15 bg-zinc-950 px-4 pb-2 pt-6 pr-10 text-sm text-white outline-none transition-colors focus:border-indigo-400 focus:shadow-[0_0_0_3px_rgba(99,102,241,0.18)]"
-                    >
-                      {INQUIRY_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt} className="bg-zinc-950 text-white">
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown
-                      className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/50"
-                      aria-hidden="true"
-                    />
+                        {SERVICE_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt} className="bg-zinc-950 text-white">
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown
+                        className="pointer-events-none absolute right-0 top-1 h-4 w-4 text-white/55"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    {errors.service && (
+                      <p className="mt-1.5 text-xs text-rose-400">{errors.service}</p>
+                    )}
                   </div>
                 </div>
 
-                <div className="relative">
+                {/* Row 3: PROJECT BRIEF & GOALS * */}
+                <div>
+                  <label
+                    htmlFor="message"
+                    className="block text-[11px] font-bold uppercase tracking-[0.14em] text-white/90"
+                  >
+                    PROJECT BRIEF &amp; GOALS *
+                  </label>
                   <textarea
                     id="message"
                     name="message"
-                    rows={4}
+                    rows={3}
                     value={form.message}
                     onChange={handleChange}
-                    placeholder=" "
+                    placeholder="Tell me about your project, requirements and goals..."
                     aria-invalid={Boolean(errors.message)}
-                    className={`peer w-full cursor-text resize-y rounded-xl border bg-white/[0.04] px-4 pb-3 pt-6 text-sm text-white outline-none transition-colors duration-200 focus:border-indigo-400 focus:bg-white/[0.06] focus:shadow-[0_0_0_3px_rgba(99,102,241,0.18)] ${
-                      errors.message ? "border-rose-400/70" : "border-white/15"
-                    }`}
+                    className="mt-3 w-full cursor-text resize-y border-b border-white/10 bg-transparent pb-2.5 text-sm text-white placeholder-white/45 outline-none transition-colors focus:border-[#7C5CFF]"
                   />
-                  <label
-                    htmlFor="message"
-                    className="pointer-events-none absolute left-4 top-2 text-[11px] font-medium tracking-wide text-white/50 transition-all duration-200 peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:text-white/45 peer-focus:top-2 peer-focus:text-[11px] peer-focus:text-indigo-300"
-                  >
-                    Message *
-                  </label>
                   {errors.message && (
                     <p className="mt-1.5 text-xs text-rose-400">{errors.message}</p>
                   )}
@@ -454,9 +430,9 @@ export default function Contact() {
                     <span>{serverError}</span>
                     <a
                       href={`mailto:${AGENCY.email}?subject=${encodeURIComponent(
-                        `Portfolio Inquiry (${form.service})`
+                        `Portfolio Inquiry (${form.service || "Project"})`
                       )}&body=${encodeURIComponent(
-                        `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\n\n${form.message}`
+                        `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company}\n\n${form.message}`
                       )}`}
                       className="font-semibold text-white underline"
                     >
@@ -465,20 +441,14 @@ export default function Contact() {
                   </div>
                 )}
 
-                <div className="pt-2">
-                  <MagneticButton
-                    type="submit"
-                    disabled={status === "loading"}
-                    className="gap-3 rounded-full bg-indigo-600 py-2.5 pl-7 pr-2.5 text-xs font-semibold text-white shadow-[0_0_35px_rgba(79,70,229,0.45)] hover:bg-indigo-500 disabled:opacity-60"
-                  >
-                    <span>
-                      {status === "loading" ? "Sending Message..." : "Send Message"}
-                    </span>
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-black transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </span>
-                  </MagneticButton>
-                </div>
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7B4DFF] to-[#6B46FF] px-8 py-4 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-[0_12px_36px_rgba(123,77,255,0.4)] transition-colors hover:from-[#8B5CF6] hover:to-[#7C3AED] disabled:opacity-60"
+                >
+                  <span>{status === "loading" ? "SENDING..." : "SEND MESSAGE"}</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </button>
               </form>
             )}
           </div>
