@@ -446,14 +446,20 @@ export default function Contact() {
                   </div>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={status === "loading"}
-                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7B4DFF] to-[#6B46FF] px-8 py-4 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-[0_12px_36px_rgba(123,77,255,0.4)] transition-colors hover:from-[#8B5CF6] hover:to-[#7C3AED] disabled:opacity-60"
-                >
-                  <span>{status === "loading" ? "SENDING..." : "SEND MESSAGE"}</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </button>
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={status === "loading"}
+                    className="group inline-flex cursor-pointer items-center gap-3 rounded-full bg-indigo-600 py-2.5 pl-7 pr-2.5 text-xs font-semibold text-white shadow-[0_0_35px_rgba(79,70,229,0.45)] transition-colors hover:bg-indigo-500 disabled:opacity-60"
+                  >
+                    <span>
+                      {status === "loading" ? "Sending Message..." : "Send Message"}
+                    </span>
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-black">
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </button>
+                </div>
               </form>
             )}
           </div>
