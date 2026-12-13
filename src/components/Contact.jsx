@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
   ArrowUpRight,
   CheckCircle2,
+  ChevronDown,
   Clock,
   Download,
   Linkedin,
@@ -168,7 +169,29 @@ export default function Contact() {
         });
         if (!res.ok) throw new Error("EmailJS delivery failed.");
       } else {
-        await new Promise((resolve) => setTimeout(resolve, 650));
+        const res = await fetch(`https://formsubmit.co/ajax/${AGENCY.email}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            _subject: `Portfolio Inquiry from ${form.name.trim()}`,
+            _captcha: "false",
+            name: form.name.trim(),
+            email: form.email.trim(),
+            phone: form.phone.trim() || "Not provided",
+            service: form.service,
+            inquiryType: form.budget,
+            message: form.message.trim()
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === "false" || data.success === false) {
+          throw new Error(
+            data.message || `Email delivery failed. Please email directly at ${AGENCY.email}.`
+          );
+        }
       }
 
       setStatus("success");
@@ -352,7 +375,7 @@ export default function Contact() {
                   <div className="relative">
                     <label
                       htmlFor="service"
-                      className="pointer-events-none absolute left-4 top-2 text-[11px] font-medium tracking-wide text-white/50"
+                      className="pointer-events-none absolute left-4 top-2 z-10 text-[11px] font-medium tracking-wide text-white/50"
                     >
                       Area of Interest
                     </label>
@@ -361,7 +384,7 @@ export default function Contact() {
                       name="service"
                       value={form.service}
                       onChange={handleChange}
-                      className="w-full cursor-pointer rounded-xl border border-white/15 bg-zinc-950 px-4 pb-2.5 pt-6 text-sm text-white outline-none transition-colors focus:border-indigo-400 focus:shadow-[0_0_0_3px_rgba(99,102,241,0.18)]"
+                      className="h-[54px] w-full appearance-none cursor-pointer rounded-xl border border-white/15 bg-zinc-950 px-4 pb-2 pt-6 pr-10 text-sm text-white outline-none transition-colors focus:border-indigo-400 focus:shadow-[0_0_0_3px_rgba(99,102,241,0.18)]"
                     >
                       {SERVICE_OPTIONS.map((opt) => (
                         <option key={opt} value={opt} className="bg-zinc-950 text-white">
@@ -369,12 +392,16 @@ export default function Contact() {
                         </option>
                       ))}
                     </select>
+                    <ChevronDown
+                      className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/50"
+                      aria-hidden="true"
+                    />
                   </div>
 
                   <div className="relative">
                     <label
                       htmlFor="budget"
-                      className="pointer-events-none absolute left-4 top-2 text-[11px] font-medium tracking-wide text-white/50"
+                      className="pointer-events-none absolute left-4 top-2 z-10 text-[11px] font-medium tracking-wide text-white/50"
                     >
                       Inquiry Type
                     </label>
@@ -383,7 +410,7 @@ export default function Contact() {
                       name="budget"
                       value={form.budget}
                       onChange={handleChange}
-                      className="w-full cursor-pointer rounded-xl border border-white/15 bg-zinc-950 px-4 pb-2.5 pt-6 text-sm text-white outline-none transition-colors focus:border-indigo-400 focus:shadow-[0_0_0_3px_rgba(99,102,241,0.18)]"
+                      className="h-[54px] w-full appearance-none cursor-pointer rounded-xl border border-white/15 bg-zinc-950 px-4 pb-2 pt-6 pr-10 text-sm text-white outline-none transition-colors focus:border-indigo-400 focus:shadow-[0_0_0_3px_rgba(99,102,241,0.18)]"
                     >
                       {INQUIRY_OPTIONS.map((opt) => (
                         <option key={opt} value={opt} className="bg-zinc-950 text-white">
@@ -391,6 +418,10 @@ export default function Contact() {
                         </option>
                       ))}
                     </select>
+                    <ChevronDown
+                      className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/50"
+                      aria-hidden="true"
+                    />
                   </div>
                 </div>
 
@@ -419,8 +450,18 @@ export default function Contact() {
                 </div>
 
                 {status === "error" && (
-                  <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-300">
-                    {serverError}
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-300">
+                    <span>{serverError}</span>
+                    <a
+                      href={`mailto:${AGENCY.email}?subject=${encodeURIComponent(
+                        `Portfolio Inquiry (${form.service})`
+                      )}&body=${encodeURIComponent(
+                        `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\n\n${form.message}`
+                      )}`}
+                      className="font-semibold text-white underline"
+                    >
+                      Open in Mail App
+                    </a>
                   </div>
                 )}
 
