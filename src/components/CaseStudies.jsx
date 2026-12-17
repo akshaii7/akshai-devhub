@@ -166,16 +166,6 @@ export default function CaseStudies() {
                   </a>
                 </div>
               </div>
-
-              <a
-                href={flagship.backendUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="projects-pill-btn"
-              >
-                <span className="projects-pill-dot" />
-                <span>View Backend API</span>
-              </a>
             </div>
           </div>
         </div>
