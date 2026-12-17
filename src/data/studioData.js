@@ -85,7 +85,8 @@ export const CASE_STUDIES = [
     githubUrl: "https://github.com/akshaii7/Nexora-AI",
     frontendGithubUrl: "https://github.com/akshaii7/Nexora_AI-frontend",
     backendUrl: "https://nexora-ai-backend-eozn.onrender.com",
-    videoUrl: "/assets/nexora-demo.mp4"
+    videoUrl: "/assets/nexora-demo.mp4",
+    coverImage: "/assets/nexora-thumbnail.jpg"
   },
   {
     id: "02",
@@ -94,7 +95,8 @@ export const CASE_STUDIES = [
     summary:
       "Full-stack fleet operations platform with driver & vehicle management, daily rent, salary, 50% profit-sharing calculations, maintenance tracking, and financial reports.",
     tags: ["React.js", "Django REST Framework", "PostgreSQL"],
-    liveUrl: "https://tourbee-fleet-frontend.pages.dev"
+    liveUrl: "https://tourbee-fleet-frontend.pages.dev",
+    coverImage: "/assets/fleet-poster.jpg"
   },
   {
     id: "03",
@@ -103,7 +105,8 @@ export const CASE_STUDIES = [
     summary:
       "Full-stack e-commerce web application featuring user authentication, product catalog, cart management, payment integration, and order delivery tracking.",
     tags: ["React.js", "Django REST Framework", "REST APIs"],
-    liveUrl: "https://aethercart-frontend.vercel.app"
+    liveUrl: "https://aethercart-frontend.vercel.app",
+    coverImage: "/assets/aethercart-poster.jpg"
   }
 ];
 

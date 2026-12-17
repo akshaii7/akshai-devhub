@@ -36,20 +36,31 @@ export default function CaseStudies() {
                 rel="noreferrer"
                 className="projects-stacked-item"
               >
-                <div className="projects-stacked-top">
-                  <h3>{item.title}</h3>
-                  <span className="projects-stacked-live">
-                    <span>Live Demo</span>
-                    <ArrowUpRight size={13} aria-hidden="true" />
-                  </span>
-                </div>
-                <p>{item.summary}</p>
-                <div className="projects-inline-tags">
-                  {item.tags.map((tag) => (
-                    <span key={tag} className="projects-inline-tag">
-                      {tag}
+                {item.coverImage && (
+                  <div className="projects-stacked-media">
+                    <img
+                      src={item.coverImage}
+                      alt={`${item.title} poster`}
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <div>
+                  <div className="projects-stacked-top">
+                    <h3>{item.title}</h3>
+                    <span className="projects-stacked-live">
+                      <span>Live Demo</span>
+                      <ArrowUpRight size={13} aria-hidden="true" />
                     </span>
-                  ))}
+                  </div>
+                  <p>{item.summary}</p>
+                  <div className="projects-inline-tags">
+                    {item.tags.map((tag) => (
+                      <span key={tag} className="projects-inline-tag">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </a>
             ))}
@@ -109,6 +120,7 @@ export default function CaseStudies() {
                   controls
                   preload="metadata"
                   playsInline
+                  poster={flagship.coverImage}
                 >
                   <source src={flagship.videoUrl} type="video/mp4" />
                   Your browser does not support embedded demo videos.
