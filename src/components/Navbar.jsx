@@ -13,7 +13,7 @@ export default function Navbar() {
           href="#hero"
           className="flex items-center gap-2.5 text-sm font-bold tracking-[0.22em] text-white"
         >
-          <span className="h-2 w-2 rounded-full bg-indigo-500 shadow-[0_0_12px_#6366f1]" />
+          <span className="h-2 w-2 rounded-full bg-violet-500 shadow-[0_0_12px_#8b5cf6]" />
           <span>{AGENCY.name}</span>
         </a>
 

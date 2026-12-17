@@ -69,13 +69,13 @@ const fragmentShader = /* glsl */ `
     if (d > 0.5) discard;
 
     float alpha = smoothstep(0.5, 0.05, d);
-    vec3 baseWhite = vec3(0.95, 0.96, 1.0);
-    vec3 indigoGlow = vec3(0.39, 0.4, 0.95);
-    vec3 violetGlow = vec3(0.55, 0.36, 0.96);
+    vec3 baseWhite = vec3(0.95, 0.94, 1.0);
+    vec3 violetGlow = vec3(0.545, 0.361, 0.965);
+    vec3 lavenderGlow = vec3(0.769, 0.71, 0.992);
 
     vec3 color = mix(
       baseWhite,
-      mix(indigoGlow, violetGlow, vRandom),
+      mix(violetGlow, lavenderGlow, vRandom),
       clamp(vStrength * 1.25 + vRandom * 0.16, 0.0, 1.0)
     );
     float brightness = 0.18 + vStrength * 0.78;

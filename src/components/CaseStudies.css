@@ -26,7 +26,7 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #8b5cf6;
+  color: #a78bfa;
 }
 
 /* Top Split Block: Left Headline + Pill, Right 2-Tier Stacked Card */
@@ -58,23 +58,25 @@
   align-items: center;
   gap: 10px;
   margin-top: 28px;
-  padding: 11px 20px;
+  padding: 11px 22px;
   border-radius: 999px;
-  border: 1px solid rgba(139, 92, 246, 0.48);
-  background: linear-gradient(135deg, rgba(79, 70, 229, 0.16), rgba(13, 14, 24, 0.9));
-  color: #e2e8f0;
+  border: 1px solid rgba(167, 139, 250, 0.36);
+  background: linear-gradient(180deg, rgba(32, 29, 48, 0.72), rgba(14, 14, 21, 0.94));
+  color: #e4e4f0;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  box-shadow: 0 0 24px rgba(109, 40, 217, 0.25);
+  box-shadow:
+    0 0 24px rgba(124, 58, 237, 0.22),
+    inset 0 1px 0 rgba(196, 181, 253, 0.2);
   transition: border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
 }
 
 .projects-pill-btn:hover {
-  border-color: #a78bfa;
-  box-shadow: 0 0 32px rgba(139, 92, 246, 0.45);
+  border-color: #c4b5fd;
+  box-shadow: 0 0 32px rgba(139, 92, 246, 0.42);
   color: #ffffff;
 }
 
@@ -82,16 +84,16 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #8b5cf6;
-  box-shadow: 0 0 8px #a78bfa;
+  background: #a78bfa;
+  box-shadow: 0 0 8px #c4b5fd;
 }
 
 /* 2-Tier Stacked Panel on Right */
 .projects-stacked-panel {
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   overflow: hidden;
-  background: rgba(10, 12, 20, 0.88);
+  background: #0e0e14;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
 }
 
@@ -103,16 +105,16 @@
 }
 
 .projects-stacked-item:hover {
-  background: rgba(99, 102, 241, 0.08);
+  background: rgba(139, 92, 246, 0.08);
 }
 
 .projects-stacked-item + .projects-stacked-item {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: linear-gradient(180deg, rgba(22, 24, 38, 0.72), rgba(10, 12, 20, 0.92));
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, rgba(24, 24, 34, 0.78), rgba(14, 14, 20, 0.94));
 }
 
 .projects-stacked-item + .projects-stacked-item:hover {
-  background: rgba(99, 102, 241, 0.12);
+  background: rgba(139, 92, 246, 0.12);
 }
 
 .projects-stacked-top {
@@ -179,10 +181,10 @@
   bottom: 24px;
   height: 290px;
   background:
-    radial-gradient(ellipse 52% 40% at 22% 48%, rgba(165, 180, 252, 0.22), transparent 66%),
-    radial-gradient(ellipse 55% 42% at 78% 58%, rgba(124, 58, 237, 0.28), transparent 66%);
+    radial-gradient(ellipse 52% 40% at 22% 48%, rgba(216, 208, 255, 0.18), transparent 66%),
+    radial-gradient(ellipse 55% 42% at 78% 58%, rgba(139, 92, 246, 0.24), transparent 66%);
   transform: rotate(-8deg);
-  filter: blur(42px);
+  filter: blur(44px);
   pointer-events: none;
   z-index: 0;
 }
@@ -246,11 +248,11 @@
   min-height: 255px;
   padding: 28px;
   border-radius: 18px;
-  background: linear-gradient(155deg, rgba(22, 24, 42, 0.86), rgba(8, 9, 16, 0.95));
-  border: 1px solid rgba(139, 92, 246, 0.42);
+  background: linear-gradient(155deg, rgba(28, 25, 42, 0.82), rgba(11, 11, 16, 0.96));
+  border: 1px solid rgba(139, 92, 246, 0.44);
   box-shadow:
     0 20px 50px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(167, 139, 250, 0.35);
+    inset 0 1px 0 rgba(196, 181, 253, 0.36);
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -328,8 +330,8 @@
   position: relative;
   border-radius: 18px;
   padding: 12px;
-  background: linear-gradient(155deg, rgba(165, 180, 252, 0.22), rgba(10, 12, 22, 0.94));
-  border: 1px solid rgba(199, 210, 254, 0.28);
+  background: linear-gradient(155deg, rgba(216, 208, 255, 0.2), rgba(13, 13, 20, 0.95));
+  border: 1px solid rgba(216, 208, 255, 0.26);
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
   transition: transform 0.3s ease, border-color 0.3s ease;
 }

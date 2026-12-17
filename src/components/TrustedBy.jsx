@@ -39,11 +39,11 @@ export default function TrustedBy() {
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-16 left-1/2 h-36 w-[76%] -translate-x-1/2 rounded-full bg-gradient-to-r from-indigo-600/35 via-violet-500/45 to-indigo-600/35 blur-3xl"
+          className="pointer-events-none absolute -bottom-16 left-1/2 h-36 w-[76%] -translate-x-1/2 rounded-full bg-gradient-to-r from-violet-600/30 via-purple-400/40 to-violet-600/30 blur-3xl"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute bottom-0 left-1/2 h-[1px] w-[72%] -translate-x-1/2 bg-gradient-to-r from-transparent via-indigo-400/70 to-transparent"
+          className="pointer-events-none absolute bottom-0 left-1/2 h-[1px] w-[72%] -translate-x-1/2 bg-gradient-to-r from-transparent via-violet-400/65 to-transparent"
           aria-hidden="true"
         />
       </div>
