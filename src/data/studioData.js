@@ -22,7 +22,7 @@ export const NAV_LINKS = [
 
 export const HERO_STATS = [
   { value: 1, suffix: "+", label: "Years Experience" },
-  { value: 2, suffix: "+", label: "Live Projects" },
+  { value: 3, suffix: "+", label: "Live Projects" },
   { value: 100, suffix: "%", label: "Full Stack & GenAI" }
 ];
 

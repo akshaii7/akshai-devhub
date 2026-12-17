@@ -34,7 +34,7 @@ export default function Statement() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative z-10 border-y border-white/10 px-5 py-28 sm:px-10">
+    <section ref={sectionRef} className="relative z-10 border-b border-white/10 px-5 py-28 sm:px-10">
       <div className="mx-auto flex max-w-[1400px] flex-col justify-between gap-10 lg:flex-row lg:items-end">
         <h2 className="max-w-4xl text-[clamp(2.2rem,5.4vw,4.75rem)] font-semibold leading-[1.06] tracking-[-0.03em]">
           {STATEMENT_WORDS.map((word, idx) => (
