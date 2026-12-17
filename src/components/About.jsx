@@ -69,7 +69,7 @@ export default function About() {
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <MagneticButton
             href="#work"
-            className="gap-3 rounded-full bg-violet-600 py-2.5 pl-6 pr-2.5 text-xs font-semibold text-white shadow-[0_0_35px_rgba(139,92,246,0.45)] hover:bg-violet-500"
+            className="gap-3 rounded-full bg-indigo-600 py-2.5 pl-6 pr-2.5 text-xs font-semibold text-white shadow-[0_0_35px_rgba(79,70,229,0.45)] hover:bg-indigo-500"
           >
             <span>Explore Projects</span>
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-black transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">

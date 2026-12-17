@@ -450,7 +450,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="group inline-flex cursor-pointer items-center gap-3 rounded-full bg-violet-600 py-2.5 pl-7 pr-2.5 text-xs font-semibold text-white shadow-[0_0_35px_rgba(139,92,246,0.45)] transition-colors hover:bg-violet-500 disabled:opacity-60"
+                    className="group inline-flex cursor-pointer items-center gap-3 rounded-full bg-indigo-600 py-2.5 pl-7 pr-2.5 text-xs font-semibold text-white shadow-[0_0_35px_rgba(79,70,229,0.45)] transition-colors hover:bg-indigo-500 disabled:opacity-60"
                   >
                     <span>
                       {status === "loading" ? "Sending Message..." : "Send Message"}

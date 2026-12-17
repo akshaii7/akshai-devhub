@@ -51,14 +51,14 @@ export default function PageLoader({ onComplete }) {
           ref={wordRef}
           className="flex items-center gap-3 text-3xl font-bold tracking-[0.28em] text-white sm:text-4xl"
         >
-          <span className="h-2.5 w-2.5 rounded-full bg-violet-500 shadow-[0_0_20px_#8b5cf6]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-indigo-500 shadow-[0_0_20px_#6366f1]" />
           <span>{AGENCY.name}</span>
         </div>
       </div>
       <div className="mt-6 h-[1px] w-44 overflow-hidden bg-white/15">
         <div
           ref={barRef}
-          className="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-violet-500 via-purple-300 to-white"
+          className="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-indigo-500 via-violet-400 to-white"
         />
       </div>
     </div>

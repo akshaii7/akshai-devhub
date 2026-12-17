@@ -51,9 +51,9 @@ const fragmentShader = /* glsl */ `
     if (length(uv) > 0.5) discard;
 
     float alpha = smoothstep(0.5, 0.08, length(uv));
-    vec3 indigo = vec3(0.545, 0.361, 0.965);
-    vec3 violet = vec3(0.655, 0.545, 0.98);
-    vec3 iceWhite = vec3(0.95, 0.94, 1.0);
+    vec3 indigo = vec3(0.388, 0.4, 0.945);
+    vec3 violet = vec3(0.486, 0.227, 0.929);
+    vec3 iceWhite = vec3(0.92, 0.94, 1.0);
 
     vec3 tint = mix(indigo, violet, sin(vMix * 1.04) * 0.5 + 0.5);
     vec3 col = mix(tint, iceWhite, 0.35 + vRandom * 0.45);

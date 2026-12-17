@@ -125,7 +125,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#09090d] text-white">
+    <div className="relative min-h-screen bg-black text-white">
       <PageLoader onComplete={() => setLoaderDone(true)} />
 
       {!disableHeavy3D && (
