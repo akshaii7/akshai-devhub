@@ -9,22 +9,12 @@ export default function CaseStudies() {
   return (
     <section id="work" className="projects-section">
       <div className="projects-container">
-        {/* TOP BLOCK: Left Heading + Pill | Right 2-Tier Stacked Projects Card */}
+        {/* TOP BLOCK: Left Heading | Right 2-Tier Stacked Projects Card */}
         <div className="projects-top-grid">
           <div>
-            <span className="projects-eyebrow">// PROJECTS</span>
             <h2 className="projects-main-heading">
               Full Stack &amp; AI Builds That Solve Real Problems
             </h2>
-            <a
-              href={flagship.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="projects-pill-btn"
-            >
-              <span className="projects-pill-dot" />
-              <span>Launch Nexora AI Live</span>
-            </a>
           </div>
 
           <div className="projects-stacked-panel">
@@ -67,17 +57,11 @@ export default function CaseStudies() {
           </div>
         </div>
 
-        {/* LOWER BLOCK: // FLAGSHIP BUILD — Sweeping Ribbon + Staggered Cards + Center Demo Video */}
+        {/* LOWER BLOCK: Sweeping Ribbon + Staggered Cards + Center Demo Video */}
         <div className="projects-flagship">
           <div className="projects-ribbon" aria-hidden="true" />
 
           <div className="projects-flagship-header">
-            <div>
-              <span className="projects-eyebrow">// FLAGSHIP AI PROJECT</span>
-              <h2 className="projects-flagship-heading">
-                {flagship.title} — {flagship.subtitle}
-              </h2>
-            </div>
             <p className="projects-flagship-sub">{flagship.summary}</p>
           </div>
 
