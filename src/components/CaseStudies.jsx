@@ -62,6 +62,20 @@ export default function CaseStudies() {
           <div className="projects-ribbon" aria-hidden="true" />
 
           <div className="projects-flagship-header">
+            <div>
+              <h2 className="projects-flagship-heading">
+                {flagship.title} — {flagship.subtitle}
+              </h2>
+              <a
+                href={flagship.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="projects-pill-btn"
+              >
+                <span className="projects-pill-dot" />
+                <span>Launch Nexora AI Live</span>
+              </a>
+            </div>
             <p className="projects-flagship-sub">{flagship.summary}</p>
           </div>
 
