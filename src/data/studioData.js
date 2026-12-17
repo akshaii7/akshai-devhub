@@ -68,29 +68,42 @@ export const SERVICES = [
 export const CASE_STUDIES = [
   {
     id: "01",
-    title: "TourBee Fleet Management System",
-    client: "Live Site · React & Django",
-    impact:
-      "Full-stack fleet management system with driver & vehicle management, daily rent, salary, 50% profit-sharing calculations, maintenance tracking & financial reports",
-    tags: ["React.js", "Django REST Framework", "Fleet Management", "Live Site"],
-    metrics: { label: "Deployment", value: "Live", delta: "Cloudflare" },
+    title: "Nexora AI (V.01)",
+    subtitle: "Agentic AI Assistant",
     summary:
-      "End-to-end fleet operations, driver tracking, maintenance schedules, and automated profit-sharing financial reports.",
-    liveUrl: "https://tourbee-fleet-frontend.pages.dev",
-    coverImage: "/assets/tourbee-cover.jpg"
+      "Voice-enabled Agentic AI assistant built with FastAPI, LangGraph, and Streamlit featuring STT/TTS voice interaction, PDF RAG Q&A, Google Workspace OAuth plugins, and TMDB search.",
+    tags: [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "Streamlit",
+      "Google Gemini",
+      "Neon PostgreSQL",
+      "Cloudinary"
+    ],
+    liveUrl: "https://nexora-live.up.railway.app",
+    githubUrl: "https://github.com/akshaii7/Nexora-AI",
+    frontendGithubUrl: "https://github.com/akshaii7/Nexora_AI-frontend",
+    backendUrl: "https://nexora-ai-backend-eozn.onrender.com",
+    videoUrl: "/assets/nexora-demo.mp4"
   },
   {
     id: "02",
-    title: "E-Commerce Web Application (AetherCart)",
-    client: "Live Site · React & DRF",
-    impact:
-      "Full-stack e-commerce app with user authentication, product listing, cart management, order processing, payment integration & delivery tracking",
-    tags: ["React.js", "Django REST Framework", "REST APIs", "Live Site"],
-    metrics: { label: "Deployment", value: "Live", delta: "Vercel" },
+    title: "TourBee Fleet Management System",
+    subtitle: "React & Django REST Platform",
     summary:
-      "Built REST APIs for seamless frontend and backend communication with complete checkout and delivery tracking.",
-    liveUrl: "https://aethercart-frontend.vercel.app",
-    coverImage: "/assets/aethercart-cover.jpg"
+      "Full-stack fleet operations platform with driver & vehicle management, daily rent, salary, 50% profit-sharing calculations, maintenance tracking, and financial reports.",
+    tags: ["React.js", "Django REST Framework", "PostgreSQL"],
+    liveUrl: "https://tourbee-fleet-frontend.pages.dev"
+  },
+  {
+    id: "03",
+    title: "E-Commerce Web Application (AetherCart)",
+    subtitle: "React & DRF Storefront",
+    summary:
+      "Full-stack e-commerce web application featuring user authentication, product catalog, cart management, payment integration, and order delivery tracking.",
+    tags: ["React.js", "Django REST Framework", "REST APIs"],
+    liveUrl: "https://aethercart-frontend.vercel.app"
   }
 ];
 
