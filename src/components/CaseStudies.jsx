@@ -64,7 +64,7 @@ export default function CaseStudies() {
           <div className="projects-flagship-header">
             <div>
               <h2 className="projects-flagship-heading">
-                {flagship.title} — {flagship.subtitle}
+                {flagship.title} {flagship.subtitle}
               </h2>
               <a
                 href={flagship.liveUrl}
