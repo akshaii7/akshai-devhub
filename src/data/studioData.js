@@ -68,7 +68,7 @@ export const SERVICES = [
 export const CASE_STUDIES = [
   {
     id: "01",
-    title: "Nexora AI (V.01)",
+    title: "Nexora AI",
     subtitle: "Agentic AI Assistant",
     summary:
       "Voice-enabled Agentic AI assistant built with FastAPI, LangGraph, and Streamlit featuring STT/TTS voice interaction, PDF RAG Q&A, Google Workspace OAuth plugins, and TMDB search.",
